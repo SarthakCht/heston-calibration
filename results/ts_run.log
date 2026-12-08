@@ -1,0 +1,19 @@
+Python 3.10.12 | numpy 2.2.6 | scipy 1.15.3 | matplotlib 3.10.9 | pandas 2.3.3 | pdfplumber 0.11.10
+Seed 20261026 | umax 200.0
+
+########## stage: ts ##########
+v30 series: 1236 of 1236 training days done (0 new, 0 left)
+Training window 2020-01-01 .. 2024-12-31: 1236 days, 0 without a v30 (dropped); iv30 range 0.085 - 0.918, mean 0.170
+Real-world (P) CIR estimates from the daily 30-day ATM implied variance:
+  all training days          1236 days 2020-01-01 00:00:00..2024-12-31 00:00:00 | kappa 3.70 (90% bootstrap -7.69-13.53; plain OLS 19.34) | half-life 68 calendar days | theta 0.0362 (sqrt 0.190; 90% -0.0376-0.0791) | xi 0.765 | rho -0.602 | Feller 0.46
+  from 2021-01-01 (no 2020)  986 days 2021-01-01 00:00:00..2024-12-31 00:00:00 | kappa 7.73 (90% bootstrap 4.77-12.50; plain OLS 12.08) | half-life 33 calendar days | theta 0.0234 (sqrt 0.153; 90% 0.0191-0.0286) | xi 0.355 | rho -0.608 | Feller 2.88
+  [all] lag-1 autocorrelation of daily changes in v30: -0.408 (0 if no measurement noise; negative = noise)
+  all, every 1 d             1236 obs | kappa 3.70 (bias-corrected 2.89) | half-life 68 d | theta 0.0362 (sqrt 0.190) | xi 0.765 | rho -0.602
+  all, every 5 d             248 obs | kappa 3.32 (bias-corrected 2.54) | half-life 76 d | theta 0.0344 (sqrt 0.186) | xi 0.578 | rho -0.627
+  all, every 10 d            124 obs | kappa 3.81 (bias-corrected 3.08) | half-life 66 d | theta 0.0346 (sqrt 0.186) | xi 0.717 | rho -0.640
+  all, every 21 d            59 obs | kappa 3.44 (bias-corrected 2.79) | half-life 73 d | theta 0.0354 (sqrt 0.188) | xi 0.680 | rho -0.786
+  [no 2020] lag-1 autocorrelation of daily changes in v30: -0.304 (0 if no measurement noise; negative = noise)
+  no 2020, every 1 d         986 obs | kappa 7.73 (bias-corrected 6.73) | half-life 33 d | theta 0.0234 (sqrt 0.153) | xi 0.355 | rho -0.608
+  no 2020, every 5 d         198 obs | kappa 5.32 (bias-corrected 4.38) | half-life 48 d | theta 0.0230 (sqrt 0.152) | xi 0.287 | rho -0.482
+  no 2020, every 10 d        99 obs | kappa 4.19 (bias-corrected 3.29) | half-life 60 d | theta 0.0227 (sqrt 0.151) | xi 0.268 | rho -0.489
+  no 2020, every 21 d        47 obs | kappa 4.26 (bias-corrected 3.49) | half-life 59 d | theta 0.0222 (sqrt 0.149) | xi 0.235 | rho -0.428

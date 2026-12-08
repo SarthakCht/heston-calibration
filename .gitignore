@@ -1,0 +1,25 @@
+# Full NSE F&O history (8.5 GB) - rebuild it with script.py + verify_and_unzip.py
+nse_by_year/
+
+# Personal working notes and scratch outputs
+CLAUDE.md
+REPRO_STATE.md
+REPRO_STATE.prev.md
+Claude outputs/
+
+# Copyrighted papers - see the References section of README.md
+papers/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

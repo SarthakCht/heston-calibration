@@ -1,0 +1,17 @@
+Python 3.13.18 | numpy 2.5.3 | scipy 1.18.1 | matplotlib 3.11.2 | pandas 3.0.5 | pdfplumber 0.11.10
+Seed 20261026 | umax 200.0
+
+########## stage: kappa ##########
+kappa profile on fo_2026-12-04.csv (517 quotes): fix kappa, fit theta, xi, rho, v0
+  kappa=  0.50: theta=0.0590 xi=0.7398 rho=-0.2364 v0=0.0208 | IV RMSE ~0.989 vp
+  kappa=  1.00: theta=0.0394 xi=0.7608 rho=-0.2350 v0=0.0208 | IV RMSE ~0.978 vp
+  kappa=  2.00: theta=0.0299 xi=0.8021 rho=-0.2324 v0=0.0208 | IV RMSE ~0.959 vp
+  kappa=  3.00: theta=0.0268 xi=0.8423 rho=-0.2303 v0=0.0208 | IV RMSE ~0.942 vp
+  kappa=  5.00: theta=0.0245 xi=0.9189 rho=-0.2271 v0=0.0208 | IV RMSE ~0.912 vp
+  kappa=  7.50: theta=0.0234 xi=1.0088 rho=-0.2241 v0=0.0207 | IV RMSE ~0.881 vp
+  kappa= 10.00: theta=0.0228 xi=1.0940 rho=-0.2220 v0=0.0207 | IV RMSE ~0.857 vp
+  kappa= 15.00: theta=0.0222 xi=1.2559 rho=-0.2188 v0=0.0206 | IV RMSE ~0.821 vp
+  kappa= 25.00: theta=0.0217 xi=1.5629 rho=-0.2145 v0=0.0204 | IV RMSE ~0.782 vp
+  kappa= 50.00: theta=0.0214 xi=2.2955 rho=-0.2082 v0=0.0196 | IV RMSE ~0.756 vp
+  kappa bound 50     517 quotes, 7 expiries | kappa=50.0000 theta=0.0214 xi=2.2955 rho=-0.2082 v0=0.0196 | IV RMSE 0.897 vp | Feller 0.407
+  expiries >= 21 d   314 quotes, 5 expiries | kappa=10.0000 theta=0.0227 xi=0.9976 rho=-0.2483 v0=0.0203 | IV RMSE 0.867 vp | Feller 0.457

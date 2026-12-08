@@ -1,0 +1,43 @@
+Python 3.11.9 | numpy 2.4.6 | scipy 1.17.1 | matplotlib 3.11.0 | pandas 3.0.3 | pdfplumber 0.11.10
+Seed 20261026 | umax 200.0
+
+########## stage: calibrate ##########
+fast pricer vs quad pricer (Trap Table 1, T = 1 week .. 10 y, K/F = 0.8 .. 1.2): max |diff| 2.3e-06 (prices in % of spot)
+
+Extension, synthetic recovery test (true = Trap Table 1 parameters; Feller ratio 0.379)
+  true                       kappa=  1.5768 theta=  0.0398 xi=  0.5751 rho= -0.5711 v0=  0.0175
+  noise-free                 kappa=  1.5768 theta=  0.0398 xi=  0.5751 rho= -0.5711 v0=  0.0175 | IV RMSE 0.0000 vol pts | Feller ratio 0.379 | max rel. param error 1.5e-10
+  -> noise-free recovery: max rel. error 1.5e-10 (tol 0.01), IV RMSE 1.2e-12 (tol 1e-05)  PASS
+  noise 0.25vp seed 0        kappa=  1.5994 theta=  0.0388 xi=  0.5621 rho= -0.5758 v0=  0.0178 | IV RMSE 0.2054 vol pts | Feller ratio 0.393 | max rel. param error 2.5e-02
+  noise 0.25vp seed 1        kappa=  1.4288 theta=  0.0419 xi=  0.5707 rho= -0.5752 v0=  0.0170 | IV RMSE 0.2503 vol pts | Feller ratio 0.368 | max rel. param error 9.4e-02
+  noise 0.25vp seed 2        kappa=  1.7338 theta=  0.0383 xi=  0.5858 rho= -0.5690 v0=  0.0174 | IV RMSE 0.2428 vol pts | Feller ratio 0.387 | max rel. param error 1.0e-01
+  noise 0.25vp seed 3        kappa=  1.4058 theta=  0.0422 xi=  0.5717 rho= -0.5789 v0=  0.0174 | IV RMSE 0.2351 vol pts | Feller ratio 0.363 | max rel. param error 1.1e-01
+  noise 0.25vp seed 4        kappa=  1.5124 theta=  0.0405 xi=  0.5821 rho= -0.5773 v0=  0.0175 | IV RMSE 0.2134 vol pts | Feller ratio 0.362 | max rel. param error 4.1e-02
+  noise 0.25vp seed 0 +Feller kappa=  2.8726 theta=  0.0307 xi=  0.4365 rho= -0.6922 v0=  0.0184 | IV RMSE 0.6309 vol pts | Feller ratio 0.925 | max rel. param error 8.2e-01
+  noise 0.25vp seed 1 +Feller kappa=  2.6069 theta=  0.0319 xi=  0.4269 rho= -0.7032 v0=  0.0177 | IV RMSE 0.6800 vol pts | Feller ratio 0.914 | max rel. param error 6.5e-01
+  noise 0.25vp seed 2 +Feller kappa=  3.0166 theta=  0.0307 xi=  0.4460 rho= -0.6990 v0=  0.0181 | IV RMSE 0.6569 vol pts | Feller ratio 0.930 | max rel. param error 9.1e-01
+  noise 0.25vp seed 3 +Feller kappa=  2.5587 theta=  0.0321 xi=  0.4244 rho= -0.7104 v0=  0.0181 | IV RMSE 0.6791 vol pts | Feller ratio 0.912 | max rel. param error 6.2e-01
+  noise 0.25vp seed 4 +Feller kappa=  2.7948 theta=  0.0311 xi=  0.4347 rho= -0.7100 v0=  0.0183 | IV RMSE 0.6790 vol pts | Feller ratio 0.920 | max rel. param error 7.7e-01
+  without Feller penalty, mean +/- sd over 5 seeds: kappa 1.536+/-0.134  theta 0.040+/-0.002  xi 0.574+/-0.010  rho -0.575+/-0.004  v0 0.017+/-0.000  | IV RMSE 0.229 vp
+  with Feller penalty, mean +/- sd over 5 seeds: kappa 2.770+/-0.189  theta 0.031+/-0.001  xi 0.434+/-0.009  rho -0.703+/-0.008  v0 0.018+/-0.000  | IV RMSE 0.665 vp
+
+NIFTY pipeline, end-to-end test on a synthetic bhavcopy (true parameters known):
+  true                       kappa=  2.0000 theta=  0.0250 xi=  0.4500 rho= -0.6000 v0=  0.0150
+  synthetic: BhavCopy_SYNTHETIC_NIFTY.csv | trade date 2026-11-20 | spot 24000.00 | 630 quotes on 7 expiries
+    expiry 2026-11-27 T=0.0192: F=24024.41 DF=0.998754 (41 parity strikes) | true F=24024.41 DF=0.998754
+    expiry 2026-12-04 T=0.0384: F=24048.84 DF=0.997514 (47 parity strikes) | true F=24048.84 DF=0.997510
+    expiry 2026-12-18 T=0.0767: F=24097.77 DF=0.995032 (47 parity strikes) | true F=24097.78 DF=0.995026
+    expiry 2027-01-15 T=0.1534: F=24195.95 DF=0.990076 (47 parity strikes) | true F=24195.95 DF=0.990077
+    expiry 2027-02-19 T=0.2493: F=24319.23 DF=0.983928 (47 parity strikes) | true F=24319.23 DF=0.983925
+    expiry 2027-05-21 T=0.4986: F=24642.72 DF=0.968103 (23 parity strikes) | true F=24642.71 DF=0.968109
+    expiry 2027-11-19 T=0.9973: F=25302.63 DF=0.937239 (23 parity strikes) | true F=25302.64 DF=0.937234
+  calibrated                 kappa=  2.0041 theta=  0.0250 xi=  0.4502 rho= -0.6000 v0=  0.0150 | IV RMSE 0.0039 vol pts | Feller ratio 0.494 | max rel. param error 2.0e-03
+  calibrated +Feller         kappa=  3.3714 theta=  0.0214 xi=  0.4270 rho= -0.6393 v0=  0.0151 | IV RMSE 0.2115 vol pts | Feller ratio 0.792 | max rel. param error 6.9e-01
+    exact IV RMSE (no Feller fit): 0.0039 vol pts; per expiry: 7d 0.005, 14d 0.006, 28d 0.006, 56d 0.004, 91d 0.002, 182d 0.000, 364d 0.001
+
+No real NSE file in data/ yet: download the F&O bhavcopy (UDiFF CSV) for one trading day from nseindia.com (All Reports -> Derivatives -> F&O - UDiFF Common Bhavcopy Final), unzip it into data/, and rerun `python run.py calibrate plots`.
+
+########## stage: plots ##########
+saved results\trap_tables.png
+saved results\calib_smiles.png
+saved results\calib_params.png
